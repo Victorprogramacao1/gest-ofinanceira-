@@ -1,35 +1,1419 @@
+
 <!doctype html>
-<html dir="ltr" lang="pt">
-  <head>
-    <meta charset="utf-8">
-    <title>Nova guia</title>
-    <style>
-      body {
-        background: #41384B;
-        margin: 0;
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPhone Controle de Gastos</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    
+    .glass {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(168, 85, 247, 0.1) 100%);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      box-shadow: 0 8px 32px 0 rgba(139, 92, 246, 0.2), 0 0 20px rgba(168, 85, 247, 0.1);
+    }
+    
+    .card-dark {
+      background: linear-gradient(135deg, rgba(30, 27, 75, 0.95) 0%, rgba(24, 24, 50, 0.95) 100%);
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 40px rgba(139, 92, 246, 0.1);
+      backdrop-filter: blur(10px);
+    }
+    
+    .gasto-card {
+      background: linear-gradient(135deg, rgba(30, 27, 75, 0.98) 0%, rgba(24, 24, 50, 0.98) 100%);
+      border-left: 4px solid;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 30px rgba(139, 92, 246, 0.15);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(168, 85, 247, 0.15);
+      border-right: 1px solid rgba(168, 85, 247, 0.15);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.15);
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #0a0a1f 0%, #1a1333 25%, #16213e 50%, #1a1333 75%, #0a0a1f 100%);
+      position: relative;
+    }
+    
+    .gradient-bg::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        url('https://blogger.googleusercontent.com/img/a/AVvXsEh1qM2C43yUdrjaeHp8q7RVvVordN1oirTKHIJVzuAq5_tFJb13hiJuNC2IC1LrWj_WYQWGNQXYs8qtvAJcO7Axt7y_m1JeLOHPVokLilQ1z8JXMuugW3wMhMbJODg1Uz2O9TfNd6IrpN7xeUocnkqRrcLELgq4YD0XiHHV2aq6YK4pJgqHGxuQ_8IniTyy=s16000'),
+        radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(236, 72, 153, 0.15) 0%, transparent 50%);
+      background-size: cover, 100% 100%, 100% 100%, 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.15;
+      z-index: 0;
+    }
+    
+    .iphone-notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 30px;
+      background: #000;
+      border-radius: 0 0 20px 20px;
+      z-index: 100;
+    }
+    
+    .status-bar {
+      height: 44px;
+      padding-top: 8px;
+    }
+    
+    .scroll-container {
+      height: calc(100% - 44px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    .scroll-container::-webkit-scrollbar {
+      width: 0;
+      display: none;
+    }
+    
+    .category-badge {
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .slide-up {
+      animation: slideUp 0.3s ease-out;
+    }
+    
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+        opacity: 0;
       }
-
-      #backgroundImage {
-        border: none;
-        height: 100%;
-        pointer-events: none;
-        position: fixed;
-        top: 0;
-        visibility: hidden;
-        width: 100%;
+      to {
+        transform: translateY(0);
+        opacity: 1;
       }
-
-      [show-background-image] #backgroundImage {
-        visibility: visible;
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.3s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
       }
-    </style>
-  </head>
-  <body>
-    <iframe id="backgroundImage" src=""></iframe>
-    <ntp-app></ntp-app>
-    <script type="module" src="new_tab_page.js"></script>
-    <link rel="stylesheet" href="chrome://resources/css/text_defaults_md.css">
-    <link rel="stylesheet" href="chrome://theme/colors.css?sets=ui,chrome">
-    <link rel="stylesheet" href="shared_vars.css">
-  </body>
+      to {
+        opacity: 1;
+      }
+    }
+    
+    .progress-bar {
+      transition: width 0.5s ease-out;
+    }
+    
+    .tab-active {
+      border-bottom: 3px solid #a78bfa;
+      color: #a78bfa;
+    }
+    
+    .delete-confirm {
+      background: #ef4444;
+      animation: pulse 0.5s ease-in-out;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    .voice-recording {
+      animation: voicePulse 1s ease-in-out infinite;
+    }
+    
+    @keyframes voicePulse {
+      0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7);
+      }
+      50% { 
+        transform: scale(1.1);
+        box-shadow: 0 0 0 10px rgba(236, 72, 153, 0);
+      }
+    }
+    
+    .voice-wave {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .voice-wave span {
+      width: 3px;
+      height: 20px;
+      background: white;
+      border-radius: 2px;
+      animation: waveAnimation 1s ease-in-out infinite;
+    }
+    
+    .voice-wave span:nth-child(1) { animation-delay: 0s; }
+    .voice-wave span:nth-child(2) { animation-delay: 0.1s; }
+    .voice-wave span:nth-child(3) { animation-delay: 0.2s; }
+    .voice-wave span:nth-child(4) { animation-delay: 0.3s; }
+    .voice-wave span:nth-child(5) { animation-delay: 0.4s; }
+    
+    @keyframes waveAnimation {
+      0%, 100% { height: 10px; }
+      50% { height: 25px; }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full w-full m-0 p-0 flex items-center justify-center gradient-bg">
+  <div class="w-full h-full flex items-center justify-center p-4" style="position: relative; z-index: 1;"><!-- iPhone Container -->
+   <div class="relative bg-black rounded-[50px] shadow-2xl" style="width: 375px; height: 812px; padding: 12px;">
+    <div class="iphone-notch"></div><!-- iPhone Screen -->
+    <div class="relative w-full h-full bg-gray-900 rounded-[38px] overflow-hidden"><!-- Status Bar -->
+     <div class="status-bar px-6 flex justify-between items-center text-white text-xs font-semibold"><span id="current-time">9:41</span>
+      <div class="flex items-center gap-1"><span>📶</span> <span>📡</span> <span>🔋</span>
+      </div>
+     </div><!-- App Content -->
+     <div class="scroll-container"><!-- Header -->
+      <div class="gradient-bg text-white px-6 py-6">
+       <h1 class="text-2xl font-bold mb-2" id="app-title">Controle de Gastos</h1>
+       <div class="glass rounded-2xl p-4 mt-4">
+        <div class="text-sm opacity-90 mb-1">
+         Total Gasto
+        </div>
+        <div class="text-3xl font-bold" id="total-gasto">
+         R$ 0,00
+        </div>
+       </div>
+      </div><!-- Tabs -->
+      <div class="flex border-b border-gray-800 bg-gray-900 sticky top-0 z-10"><button class="flex-1 py-3 text-sm font-semibold tab-active text-purple-400" data-tab="gastos" id="tab-gastos"> 💰 Gastos </button> <button class="flex-1 py-3 text-sm font-semibold text-gray-500" data-tab="metas" id="tab-metas"> 🎯 Metas </button> <button class="flex-1 py-3 text-sm font-semibold text-gray-500" data-tab="relatorio" id="tab-relatorio"> 📊 Relatório </button>
+      </div><!-- Content Sections -->
+      <div class="p-4 bg-gray-900"><!-- Gastos Section -->
+       <div id="section-gastos">
+        <div class="flex gap-2 mb-4"><button class="flex-1 bg-gradient-to-r from-purple-600 via-purple-500 to-indigo-600 text-white rounded-2xl py-4 font-semibold shadow-lg shadow-purple-600/40 hover:shadow-purple-500/60 hover:scale-105 transform transition-all duration-300" id="btn-add-gasto"> ➕ Adicionar Gasto </button> <button class="bg-gradient-to-r from-pink-600 via-pink-500 to-rose-600 text-white rounded-2xl px-6 py-4 font-semibold shadow-lg shadow-pink-600/40 hover:shadow-pink-500/60 hover:scale-105 transform transition-all duration-300" id="btn-voice"> 🎤 </button>
+        </div>
+        <div id="gastos-list"></div>
+       </div><!-- Metas Section -->
+       <div id="section-metas" class="hidden"><button class="w-full bg-gradient-to-r from-purple-500 to-indigo-600 text-white rounded-2xl py-4 font-semibold mb-4 shadow-lg hover:shadow-2xl hover:scale-105 transform transition-all duration-300 flex items-center justify-center gap-2" id="btn-add-meta"> <span class="text-2xl">🎯</span> <span>Criar Meta</span> </button>
+        <div id="metas-list"></div>
+       </div><!-- Relatório Section -->
+       <div id="section-relatorio" class="hidden">
+        <div class="card-dark p-6 mb-6">
+         <h3 class="font-bold text-xl mb-6 text-gray-100">📈 Gastos por Categoria</h3>
+         <div id="chart-container"></div>
+        </div>
+        <div class="card-dark p-6 mb-6">
+         <h3 class="font-bold text-xl mb-6 text-gray-100">🏆 Top 3 Categorias</h3>
+         <div id="ranking-container"></div>
+        </div>
+        <div class="card-dark p-6 mb-6">
+         <h3 class="font-bold text-xl mb-6 text-gray-100">📜 Histórico Completo</h3>
+         <div id="historico-container"></div>
+        </div>
+        <div class="flex gap-3"><button class="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-2xl py-4 font-semibold shadow-lg hover:shadow-2xl hover:scale-105 transform transition-all duration-300 flex items-center justify-center gap-2" id="btn-export"> <span class="text-xl">📄</span> <span>Exportar</span> </button> <button class="flex-1 bg-gradient-to-r from-red-500 to-red-600 text-white rounded-2xl py-4 font-semibold shadow-lg hover:shadow-2xl hover:scale-105 transform transition-all duration-300 flex items-center justify-center gap-2" id="btn-clear"> <span class="text-xl">🧹</span> <span>Limpar Tudo</span> </button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- Modal Overlay -->
+  <div id="modal-overlay" class="hidden fixed inset-0 bg-black bg-opacity-80 z-50 flex items-end justify-center backdrop-blur-sm" style="padding: 0; margin: 0;">
+   <div id="modal-content" class="rounded-t-3xl w-full max-w-md slide-up border-t-2 border-purple-500/50 shadow-2xl shadow-purple-500/20" style="max-height: 90%; overflow-y: auto; background: linear-gradient(135deg, rgba(20, 17, 60, 0.98) 0%, rgba(15, 15, 40, 0.98) 100%);">
+   </div>
+  </div>
+  <script>
+    let allRecords = [];
+    let deleteConfirmId = null;
+    let currentRecordCount = 0;
+    let recognition = null;
+    let isRecording = false;
+    
+    const defaultConfig = {
+      app_title: "Controle de Gastos",
+      empty_state_message: "Nenhum gasto registrado ainda"
+    };
+    
+    const categorias = [
+      { nome: "Alimentação", cor: "#f59e0b", emoji: "🍔" },
+      { nome: "Transporte", cor: "#3b82f6", emoji: "🚗" },
+      { nome: "Lazer", cor: "#ec4899", emoji: "🎮" },
+      { nome: "Saúde", cor: "#10b981", emoji: "💊" },
+      { nome: "Educação", cor: "#8b5cf6", emoji: "📚" },
+      { nome: "Moradia", cor: "#ef4444", emoji: "🏠" },
+      { nome: "Vestuário", cor: "#06b6d4", emoji: "👕" },
+      { nome: "Outros", cor: "#6b7280", emoji: "📦" }
+    ];
+    
+    async function onConfigChange(config) {
+      const titleEl = document.getElementById('app-title');
+      if (titleEl) {
+        titleEl.textContent = config.app_title || defaultConfig.app_title;
+      }
+      renderGastosList();
+    }
+    
+    const dataHandler = {
+      onDataChanged(data) {
+        allRecords = data;
+        currentRecordCount = data.length;
+        renderGastosList();
+        renderMetas();
+        renderRelatorio();
+        updateTotal();
+      }
+    };
+    
+    async function initApp() {
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities: (config) => ({
+            recolorables: [],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ["app_title", config.app_title || defaultConfig.app_title],
+            ["empty_state_message", config.empty_state_message || defaultConfig.empty_state_message]
+          ])
+        });
+      }
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error("Erro ao inicializar Data SDK");
+        }
+      }
+      
+      initVoiceRecognition();
+    }
+    
+    function initVoiceRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      
+      if (!SpeechRecognition) {
+        const voiceBtn = document.getElementById('btn-voice');
+        if (voiceBtn) {
+          voiceBtn.style.display = 'none';
+        }
+        return;
+      }
+      
+      recognition = new SpeechRecognition();
+      recognition.lang = 'pt-BR';
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      
+      recognition.onstart = () => {
+        isRecording = true;
+        const voiceBtn = document.getElementById('btn-voice');
+        if (voiceBtn) {
+          voiceBtn.classList.add('voice-recording');
+          voiceBtn.innerHTML = `
+            <div class="voice-wave">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          `;
+        }
+        showToast('🎤 Escutando... Diga o gasto!');
+      };
+      
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript.toLowerCase();
+        processVoiceCommand(transcript);
+      };
+      
+      recognition.onerror = (event) => {
+        isRecording = false;
+        const voiceBtn = document.getElementById('btn-voice');
+        if (voiceBtn) {
+          voiceBtn.classList.remove('voice-recording');
+          voiceBtn.innerHTML = '🎤';
+        }
+        
+        if (event.error === 'no-speech') {
+          showToast('Nenhuma fala detectada. Tente novamente.', 'error');
+        } else if (event.error === 'not-allowed') {
+          showToast('Permissão de microfone negada', 'error');
+        } else {
+          showToast('Erro no reconhecimento de voz', 'error');
+        }
+      };
+      
+      recognition.onend = () => {
+        isRecording = false;
+        const voiceBtn = document.getElementById('btn-voice');
+        if (voiceBtn) {
+          voiceBtn.classList.remove('voice-recording');
+          voiceBtn.innerHTML = '🎤';
+        }
+      };
+    }
+    
+    // Mapas de palavras por extenso
+    const numerosExtenso = {
+      'zero': 0, 'um': 1, 'uma': 1, 'dois': 2, 'duas': 2, 'três': 3, 'tres': 3,
+      'quatro': 4, 'cinco': 5, 'seis': 6, 'sete': 7, 'oito': 8, 'nove': 9,
+      'dez': 10, 'onze': 11, 'doze': 12, 'treze': 13, 'catorze': 14, 'quatorze': 14,
+      'quinze': 15, 'dezesseis': 16, 'dezessete': 17, 'dezoito': 18, 'dezenove': 19,
+      'vinte': 20, 'trinta': 30, 'quarenta': 40, 'cinquenta': 50,
+      'sessenta': 60, 'setenta': 70, 'oitenta': 80, 'noventa': 90,
+      'cem': 100, 'cento': 100, 'duzentos': 200, 'trezentos': 300,
+      'quatrocentos': 400, 'quinhentos': 500, 'seiscentos': 600,
+      'setecentos': 700, 'oitocentos': 800, 'novecentos': 900, 'mil': 1000
+    };
+    
+    const categoriasVocabulario = {
+      'Alimentação': [
+        'comida', 'almoço', 'almoço', 'jantar', 'lanche', 'café', 'cafezinho',
+        'restaurante', 'alimentação', 'pizza', 'pizzaria', 'hambúrguer', 'hamburger',
+        'sanduíche', 'padaria', 'pão', 'pães', 'mercado', 'supermercado',
+        'açougue', 'feira', 'verdura', 'fruta', 'bebida', 'refrigerante',
+        'salgado', 'doce', 'sobremesa', 'sorvete', 'açaí', 'pastel',
+        'coxinha', 'empada', 'bolo', 'torta', 'chocolate', 'petisco',
+        'bar', 'boteco', 'cerveja', 'chopp', 'água', 'suco', 'vitamina',
+        'marmita', 'delivery', 'ifood', 'rappi', 'uber eats', 'lanches',
+        'fast food', 'mcdonalds', 'burger king', 'subway', 'bobs',
+        'sushi', 'japonês', 'japonesa', 'yakisoba', 'temaki', 'hot roll',
+        'churrasco', 'rodízio', 'buffet', 'quilo', 'self service'
+      ],
+      'Transporte': [
+        'uber', 'táxi', 'taxi', 'ônibus', 'onibus', 'metrô', 'metro', 'trem',
+        'gasolina', 'combustível', 'combustivel', 'álcool', 'alcool', 'etanol',
+        'diesel', 'posto', 'abastecimento', 'transporte', 'viagem',
+        'passagem', 'bilhete', 'recarga', 'vale transporte', 'mensalidade',
+        '99', 'cabify', 'indriver', 'aplicativo', 'corrida', 'carona',
+        'estacionamento', 'parking', 'zona azul', 'manobrista', 'garagem',
+        'pedágio', 'pedagio', 'lavagem', 'lava jato', 'lava rápido', 'lavacao',
+        'mecânico', 'mecanico', 'oficina', 'manutenção', 'manutencao', 'revisão',
+        'pneu', 'óleo', 'oleo', 'filtro', 'bateria', 'freio', 'pastilha',
+        'ipva', 'seguro', 'licenciamento', 'multa', 'guincho', 'reboque',
+        'bicicleta', 'bike', 'patinete', 'scooter', 'moto', 'motocicleta'
+      ],
+      'Lazer': [
+        'cinema', 'filme', 'pipoca', 'ingresso', 'jogo', 'game', 'jogos',
+        'festa', 'aniversário', 'aniversario', 'balada', 'show', 'evento',
+        'lazer', 'diversão', 'entretenimento', 'parque', 'shopping',
+        'passeio', 'turismo', 'viagem', 'hotel', 'pousada', 'hospedagem',
+        'praia', 'clube', 'academia', 'mensalidade', 'personal',
+        'teatro', 'peça', 'espetáculo', 'musical', 'concerto', 'stand up',
+        'streaming', 'netflix', 'spotify', 'amazon', 'disney', 'hbo',
+        'playstation', 'xbox', 'nintendo', 'steam', 'skin', 'dlc',
+        'futebol', 'estádio', 'estadio', 'ginásio', 'ginasio', 'arena',
+        'boliche', 'sinuca', 'bilhar', 'karaokê', 'karaoke', 'pescaria',
+        'churrasco', 'piquenique', 'camping', 'trilha', 'escalada'
+      ],
+      'Saúde': [
+        'farmácia', 'farmacia', 'remédio', 'remedio', 'medicamento', 'medicação',
+        'médico', 'medico', 'consulta', 'doutor', 'doutora', 'dr', 'dra',
+        'saúde', 'saude', 'hospital', 'clínica', 'clinica', 'posto',
+        'exame', 'laboratorio', 'laboratório', 'raio x', 'tomografia',
+        'ressonância', 'ressonancia', 'ultrassom', 'endoscopia', 'colonoscopia',
+        'dentista', 'odontologista', 'ortodontista', 'aparelho dental',
+        'limpeza dental', 'canal', 'extração', 'extracao', 'obturação',
+        'psicólogo', 'psicologo', 'psiquiatra', 'terapia', 'terapeuta',
+        'fisioterapeuta', 'fisioterapia', 'massagem', 'quiropraxia',
+        'oftalmologista', 'oculista', 'óculos', 'oculos', 'lente',
+        'plano de saúde', 'plano de saude', 'convênio', 'convenio',
+        'vacina', 'vacinação', 'vacinacao', 'injeção', 'injecao', 'soro',
+        'vitamina', 'suplemento', 'proteína', 'proteina', 'whey'
+      ],
+      'Educação': [
+        'curso', 'aula', 'professor', 'professora', 'escola', 'colégio', 'colegio',
+        'faculdade', 'universidade', 'educação', 'educacao', 'mensalidade',
+        'livro', 'apostila', 'material', 'caderno', 'lápis', 'lapis', 'caneta',
+        'xerox', 'cópia', 'copia', 'impressão', 'impressao', 'encadernação',
+        'udemy', 'coursera', 'alura', 'hotmart', 'eduzz', 'curso online',
+        'inglês', 'ingles', 'espanhol', 'francês', 'frances', 'idioma',
+        'workshop', 'palestra', 'seminário', 'seminario', 'congresso',
+        'certificação', 'certificacao', 'prova', 'exame', 'vestibular', 'enem',
+        'pós graduação', 'pos graduacao', 'mestrado', 'doutorado', 'mba',
+        'biblioteca', 'livraria', 'papelaria', 'estojo', 'mochila', 'agenda',
+        'tcc', 'monografia', 'artigo', 'pesquisa', 'orientação', 'orientacao'
+      ],
+      'Moradia': [
+        'aluguel', 'aluguer', 'condomínio', 'condominio', 'água', 'agua',
+        'luz', 'energia', 'elétrica', 'eletrica', 'conta de luz', 'cemig', 'copel',
+        'gás', 'gas', 'botijão', 'botijao', 'internet', 'wifi', 'banda larga',
+        'telefone', 'celular', 'conta', 'boleto', 'fatura', 'mensalidade',
+        'iptu', 'imposto', 'taxa', 'moradia', 'casa', 'apartamento',
+        'móvel', 'movel', 'móveis', 'moveis', 'sofá', 'sofa', 'cama',
+        'guarda roupa', 'armário', 'armario', 'mesa', 'cadeira', 'estante',
+        'eletrodoméstico', 'eletrodomestico', 'geladeira', 'fogão', 'fogao',
+        'microondas', 'liquidificador', 'batedeira', 'aspirador', 'ferro',
+        'máquina de lavar', 'maquina de lavar', 'tanquinho', 'secadora',
+        'reforma', 'pintura', 'pedreiro', 'encanador', 'eletricista',
+        'conserto', 'manutenção', 'manutencao', 'reparo', 'limpeza',
+        'faxina', 'diarista', 'empregada', 'serviços', 'servicos'
+      ],
+      'Vestuário': [
+        'roupa', 'roupas', 'vestuário', 'vestuario', 'camisa', 'camiseta',
+        'blusa', 'polo', 'regata', 'moletom', 'casaco', 'jaqueta',
+        'calça', 'calca', 'bermuda', 'shorts', 'saia', 'vestido',
+        'tênis', 'tenis', 'sapato', 'sandália', 'sandalia', 'chinelo',
+        'bota', 'sapatênis', 'sapatenis', 'all star', 'vans', 'nike',
+        'adidas', 'puma', 'mizuno', 'asics', 'oakley', 'lacoste',
+        'cueca', 'calcinha', 'sutiã', 'sutia', 'meia', 'cinto',
+        'bolsa', 'carteira', 'mochila', 'necessaire', 'óculos', 'oculos',
+        'relógio', 'relogio', 'pulseira', 'colar', 'brinco', 'anel',
+        'piercing', 'corrente', 'pingente', 'acessório', 'acessorio',
+        'loja', 'shopping', 'renner', 'riachuelo', 'c&a', 'marisa',
+        'lavanderia', 'lavagem', 'passar roupa', 'costura', 'ajuste',
+        'alfaiate', 'customização', 'customizacao', 'estampa', 'bordado'
+      ]
+    };
+    
+    function extrairValor(text) {
+      // Tenta primeiro encontrar números digitais
+      const digitMatch = text.match(/(\d+)(?:[,.](\d+))?(?:\s*reais?)?/);
+      if (digitMatch) {
+        const inteiro = parseInt(digitMatch[1]);
+        const decimal = digitMatch[2] ? parseInt(digitMatch[2]) : 0;
+        return inteiro + (decimal / 100);
+      }
+      
+      // Converte números por extenso
+      let valorTotal = 0;
+      const palavras = text.toLowerCase().split(' ');
+      
+      for (let i = 0; i < palavras.length; i++) {
+        const palavra = palavras[i];
+        
+        if (numerosExtenso[palavra] !== undefined) {
+          valorTotal += numerosExtenso[palavra];
+        } else if (palavra.includes('e') && i > 0) {
+          // Casos como "vinte e cinco"
+          const anterior = palavras[i - 1];
+          const proximo = palavras[i + 1];
+          if (numerosExtenso[anterior] && numerosExtenso[proximo]) {
+            valorTotal = numerosExtenso[anterior] + numerosExtenso[proximo];
+            i++; // Pula a próxima palavra
+          }
+        }
+      }
+      
+      return valorTotal > 0 ? valorTotal : null;
+    }
+    
+    function detectarCategoria(text) {
+      const textLower = text.toLowerCase();
+      
+      for (const [categoria, palavrasChave] of Object.entries(categoriasVocabulario)) {
+        for (const palavra of palavrasChave) {
+          if (textLower.includes(palavra)) {
+            return { categoria, palavraDetectada: palavra };
+          }
+        }
+      }
+      
+      return { categoria: 'Outros', palavraDetectada: null };
+    }
+    
+    function gerarDescricao(text, categoria, palavraDetectada) {
+      const textLower = text.toLowerCase();
+      
+      // Remove valores numéricos e palavras comuns
+      let descricao = text
+        .replace(/\d+/g, '')
+        .replace(/(reais?|real|centavos?|coloquei|gastei|paguei|comprei|com|em|de|no|na|para|pro|pra)/gi, '')
+        .trim();
+      
+      // Capitaliza primeira letra
+      if (descricao.length > 3) {
+        return descricao.charAt(0).toUpperCase() + descricao.slice(1);
+      }
+      
+      // Se não conseguiu extrair descrição, usa a palavra detectada
+      if (palavraDetectada) {
+        return palavraDetectada.charAt(0).toUpperCase() + palavraDetectada.slice(1);
+      }
+      
+      // Último recurso: nome da categoria
+      return `Gasto em ${categoria}`;
+    }
+    
+    function processVoiceCommand(text) {
+      showToast(`🤖 Processando: "${text}"`);
+      
+      // Extrai valor
+      const valor = extrairValor(text);
+      
+      if (!valor || valor === 0) {
+        showToast('Não consegui entender o valor. Tente dizer "20 reais" ou "vinte reais".', 'error');
+        return;
+      }
+      
+      // Detecta categoria
+      const { categoria, palavraDetectada } = detectarCategoria(text);
+      
+      // Gera descrição
+      const descricao = gerarDescricao(text, categoria, palavraDetectada);
+      
+      showToast(`✅ Detectado: R$ ${valor.toFixed(2)} - ${categoria}`, 'success');
+      
+      showVoiceConfirmModal(descricao, valor, categoria, text);
+    }
+    
+    function showVoiceConfirmModal(descricao, valor, categoria, transcricao) {
+      const categoriaObj = categorias.find(c => c.nome === categoria) || categorias[7];
+      
+      showModal(`
+        <div class="p-6">
+          <h2 class="text-2xl font-bold mb-4 text-gray-100">🤖 Confirmar Gasto por Voz</h2>
+          
+          <div class="bg-gray-800 rounded-xl p-4 mb-4">
+            <div class="text-sm text-gray-400 mb-2">Você disse:</div>
+            <div class="text-gray-200 italic">"${transcricao}"</div>
+          </div>
+          
+          <div class="bg-gray-800 rounded-xl border-2 border-purple-500/30 p-4 mb-4">
+            <div class="mb-3">
+              <div class="text-sm text-gray-400">Descrição</div>
+              <input type="text" id="voice-descricao" value="${descricao}" 
+                     class="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-gray-100 rounded-lg mt-1">
+            </div>
+            
+            <div class="mb-3">
+              <div class="text-sm text-gray-400">Valor</div>
+              <input type="number" id="voice-valor" step="0.01" value="${valor}" 
+                     class="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-gray-100 rounded-lg mt-1">
+            </div>
+            
+            <div class="mb-3">
+              <div class="text-sm text-gray-400">Categoria</div>
+              <select id="voice-categoria" class="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-gray-100 rounded-lg mt-1">
+                ${categorias.map(c => `
+                  <option value="${c.nome}" ${c.nome === categoria ? 'selected' : ''}>
+                    ${c.emoji} ${c.nome}
+                  </option>
+                `).join('')}
+              </select>
+            </div>
+            
+            <div>
+              <div class="text-sm text-gray-400">Data</div>
+              <input type="date" id="voice-data" value="${new Date().toISOString().split('T')[0]}" 
+                     class="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-gray-100 rounded-lg mt-1">
+            </div>
+          </div>
+          
+          <div class="flex gap-3">
+            <button class="flex-1 bg-gradient-to-r from-purple-500 to-indigo-600 text-white rounded-xl py-3 font-semibold" id="confirm-voice-gasto">
+              ✅ Confirmar e Salvar
+            </button>
+            <button class="flex-1 bg-gray-700 text-gray-300 rounded-xl py-3 font-semibold" onclick="hideModal()">
+              ❌ Cancelar
+            </button>
+          </div>
+        </div>
+      `);
+    }
+    
+    async function saveVoiceGasto() {
+      if (currentRecordCount >= 999) {
+        showToast('Limite de 999 registros atingido', 'error');
+        return;
+      }
+      
+      const descricao = document.getElementById('voice-descricao').value;
+      const valor = parseFloat(document.getElementById('voice-valor').value);
+      const categoria = document.getElementById('voice-categoria').value;
+      const data = document.getElementById('voice-data').value;
+      
+      const gasto = {
+        id: Date.now().toString(),
+        descricao,
+        valor,
+        categoria,
+        data,
+        observacoes: 'Adicionado por voz',
+        tipo: 'gasto'
+      };
+      
+      if (window.dataSdk) {
+        const btn = document.getElementById('confirm-voice-gasto');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Salvando...';
+        }
+        
+        const result = await window.dataSdk.create(gasto);
+        if (result.isOk) {
+          showToast('✅ Gasto salvo por voz com sucesso!');
+          hideModal();
+        } else {
+          showToast('Erro ao salvar gasto', 'error');
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = '✅ Confirmar e Salvar';
+          }
+        }
+      }
+    }
+    
+    function updateTotal() {
+      const gastos = allRecords.filter(r => r.tipo === 'gasto');
+      const total = gastos.reduce((sum, g) => sum + (g.valor || 0), 0);
+      const totalEl = document.getElementById('total-gasto');
+      if (totalEl) {
+        totalEl.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+      }
+    }
+    
+    function renderGastosList() {
+      const container = document.getElementById('gastos-list');
+      if (!container) return;
+      
+      const config = window.elementSdk?.config || defaultConfig;
+      const gastos = allRecords.filter(r => r.tipo === 'gasto').sort((a, b) => new Date(b.data) - new Date(a.data));
+      
+      if (gastos.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 empty-state">
+            <div class="inline-block p-8 bg-gradient-to-br from-purple-900/40 to-pink-900/40 rounded-full mb-6 shadow-lg shadow-purple-500/20 border border-purple-500/30">
+              <div class="text-7xl">💸</div>
+            </div>
+            <div class="text-gray-300 text-lg font-semibold">${config.empty_state_message || defaultConfig.empty_state_message}</div>
+            <div class="text-gray-500 text-sm mt-2">Clique no botão acima para começar</div>
+          </div>
+        `;
+        return;
+      }
+      
+      container.innerHTML = gastos.map(gasto => {
+        const categoria = categorias.find(c => c.nome === gasto.categoria) || categorias[7];
+        const isConfirming = deleteConfirmId === gasto.id;
+        
+        return `
+          <div class="gasto-card mb-5 fade-in" style="border-left-color: ${categoria.cor}; --cat-color: ${categoria.cor};">
+            <div class="flex justify-between items-start mb-4">
+              <div class="flex-1 pr-4">
+                <div class="font-extrabold text-xl text-gray-100 mb-2 leading-tight">${gasto.descricao}</div>
+                <div class="text-sm text-gray-400 flex items-center gap-2 font-medium">
+                  <span>📅</span>
+                  <span>${new Date(gasto.data).toLocaleDateString('pt-BR')}</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-3xl font-extrabold bg-gradient-to-br from-red-400 to-pink-500 bg-clip-text text-transparent">
+                  -R$ ${gasto.valor.toFixed(2).replace('.', ',')}
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between mt-4 pt-4 border-t border-gray-800">
+              <span class="category-badge" style="background: ${categoria.cor}30; color: ${categoria.cor};">
+                ${categoria.emoji} ${categoria.nome}
+              </span>
+              ${isConfirming ? `
+                <div class="flex gap-2">
+                  <button class="delete-confirm text-white px-6 py-2 rounded-xl text-sm font-bold" data-confirm-delete="${gasto.id}">
+                    ✓ Confirmar
+                  </button>
+                  <button class="bg-gray-700 text-gray-200 px-6 py-2 rounded-xl text-sm font-bold hover:bg-gray-600 transition-all" data-cancel-delete>
+                    ✕ Cancelar
+                  </button>
+                </div>
+              ` : `
+                <button class="text-red-400 text-sm font-bold bg-red-950/30 px-5 py-2 rounded-xl hover:bg-red-900/40 hover:scale-105 transition-all shadow-sm border border-red-500/20" data-delete-gasto="${gasto.id}">
+                  🗑️ Deletar
+                </button>
+              `}
+            </div>
+            ${gasto.observacoes ? `<div class="mt-4 pt-4 border-t border-gray-800 text-sm text-gray-400 italic font-medium">${gasto.observacoes}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function renderMetas() {
+      const container = document.getElementById('metas-list');
+      if (!container) return;
+      
+      const metas = allRecords.filter(r => r.tipo === 'meta');
+      const gastos = allRecords.filter(r => r.tipo === 'gasto');
+      
+      if (metas.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 text-gray-400">
+            <div class="text-4xl mb-2">🎯</div>
+            <div>Nenhuma meta criada ainda</div>
+          </div>
+        `;
+        return;
+      }
+      
+      container.innerHTML = metas.map(meta => {
+        let totalGasto, percentual, categoria;
+        
+        if (meta.categoria === 'Geral') {
+          // Meta geral: soma todos os gastos
+          totalGasto = gastos.reduce((sum, g) => sum + (g.valor || 0), 0);
+          percentual = Math.min((totalGasto / meta.valor) * 100, 100);
+          categoria = { nome: 'Geral', cor: '#8b5cf6', emoji: '🌍' };
+        } else {
+          // Meta por categoria
+          categoria = categorias.find(c => c.nome === meta.categoria) || categorias[7];
+          const gastosCategoria = gastos.filter(g => g.categoria === meta.categoria);
+          totalGasto = gastosCategoria.reduce((sum, g) => sum + (g.valor || 0), 0);
+          percentual = Math.min((totalGasto / meta.valor) * 100, 100);
+        }
+        
+        const isOver = totalGasto > meta.valor;
+        
+        return `
+          <div class="card-dark p-6 mb-4">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <span class="category-badge" style="background: ${categoria.cor}20; color: ${categoria.cor};">
+                  ${categoria.emoji} ${categoria.nome}
+                </span>
+              </div>
+              <div class="text-right">
+                <div class="text-xs text-gray-400 font-medium uppercase tracking-wide">Meta</div>
+                <div class="font-bold text-xl text-gray-100">R$ ${meta.valor.toFixed(2).replace('.', ',')}</div>
+              </div>
+            </div>
+            
+            <div class="mb-3">
+              <div class="flex justify-between text-sm mb-2">
+                <span class="${isOver ? 'text-red-400 font-bold' : 'text-gray-300 font-semibold'}">
+                  R$ ${totalGasto.toFixed(2).replace('.', ',')} gastos
+                </span>
+                <span class="${isOver ? 'text-red-400 font-bold' : 'text-gray-300 font-semibold'}">
+                  ${percentual.toFixed(0)}%
+                </span>
+              </div>
+              <div class="w-full bg-gray-800 rounded-full h-4 overflow-hidden">
+                <div class="progress-bar h-full rounded-full ${isOver ? 'bg-gradient-to-r from-red-500 to-red-600' : 'bg-gradient-to-r from-green-400 to-green-500'}" style="width: ${percentual}%"></div>
+              </div>
+            </div>
+            
+            ${isOver ? '<div class="bg-red-900/30 text-red-400 text-sm font-semibold px-4 py-2 rounded-xl border border-red-500/30">⚠️ Meta excedida!</div>' : '<div class="bg-green-900/30 text-green-400 text-sm font-semibold px-4 py-2 rounded-xl border border-green-500/30">✓ Dentro da meta</div>'}
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function renderRelatorio() {
+      renderChart();
+      renderRanking();
+      renderHistorico();
+    }
+    
+    function renderChart() {
+      const container = document.getElementById('chart-container');
+      if (!container) return;
+      
+      const gastos = allRecords.filter(r => r.tipo === 'gasto');
+      
+      if (gastos.length === 0) {
+        container.innerHTML = '<div class="text-gray-300 text-center py-4">Nenhum dado disponível</div>';
+        return;
+      }
+      
+      const gastosPorCategoria = {};
+      gastos.forEach(g => {
+        gastosPorCategoria[g.categoria] = (gastosPorCategoria[g.categoria] || 0) + g.valor;
+      });
+      
+      const maxValor = Math.max(...Object.values(gastosPorCategoria));
+      
+      container.innerHTML = Object.entries(gastosPorCategoria)
+        .sort(([, a], [, b]) => b - a)
+        .map(([cat, valor]) => {
+          const categoria = categorias.find(c => c.nome === cat) || categorias[7];
+          const percentual = (valor / maxValor) * 100;
+          
+          return `
+            <div class="mb-4">
+              <div class="flex justify-between text-sm mb-1">
+                <span class="font-semibold text-gray-100">${categoria.emoji} ${cat}</span>
+                <span class="font-bold text-gray-100">R$ ${valor.toFixed(2).replace('.', ',')}</span>
+              </div>
+              <div class="w-full bg-gray-800 rounded-full h-6">
+                <div class="h-full rounded-full flex items-center px-2 text-white text-xs font-semibold progress-bar" 
+                     style="width: ${percentual}%; background: ${categoria.cor};">
+                  ${percentual > 15 ? `${percentual.toFixed(0)}%` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+    }
+    
+    function renderRanking() {
+      const container = document.getElementById('ranking-container');
+      if (!container) return;
+      
+      const gastos = allRecords.filter(r => r.tipo === 'gasto');
+      
+      if (gastos.length === 0) {
+        container.innerHTML = '<div class="text-gray-300 text-center py-4">Nenhum dado disponível</div>';
+        return;
+      }
+      
+      const gastosPorCategoria = {};
+      gastos.forEach(g => {
+        gastosPorCategoria[g.categoria] = (gastosPorCategoria[g.categoria] || 0) + g.valor;
+      });
+      
+      const top3 = Object.entries(gastosPorCategoria)
+        .sort(([, a], [, b]) => b - a)
+        .slice(0, 3);
+      
+      const medalhas = ['🥇', '🥈', '🥉'];
+      
+      container.innerHTML = top3.map(([cat, valor], index) => {
+        const categoria = categorias.find(c => c.nome === cat) || categorias[7];
+        
+        return `
+          <div class="flex items-center justify-between p-3 mb-2 rounded-xl" style="background: ${categoria.cor}15;">
+            <div class="flex items-center gap-3">
+              <span class="text-3xl">${medalhas[index]}</span>
+              <div>
+                <div class="font-semibold text-gray-100">${categoria.emoji} ${cat}</div>
+                <div class="text-2xl font-bold" style="color: ${categoria.cor};">R$ ${valor.toFixed(2).replace('.', ',')}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function renderHistorico() {
+      const container = document.getElementById('historico-container');
+      if (!container) return;
+      
+      const gastos = allRecords.filter(r => r.tipo === 'gasto').sort((a, b) => new Date(b.data) - new Date(a.data));
+      
+      if (gastos.length === 0) {
+        container.innerHTML = '<div class="text-gray-300 text-center py-4">Nenhum histórico disponível</div>';
+        return;
+      }
+      
+      container.innerHTML = `
+        <div class="max-h-64 overflow-y-auto">
+          ${gastos.map(gasto => {
+            const categoria = categorias.find(c => c.nome === gasto.categoria) || categorias[7];
+            return `
+              <div class="flex justify-between items-center py-2 border-b border-gray-800">
+                <div class="flex-1">
+                  <div class="font-semibold text-sm text-gray-100">${gasto.descricao}</div>
+                  <div class="text-xs text-gray-400">${new Date(gasto.data).toLocaleDateString('pt-BR')}</div>
+                </div>
+                <div class="text-right">
+                  <div class="font-bold text-red-400 text-sm">-R$ ${gasto.valor.toFixed(2).replace('.', ',')}</div>
+                  <div class="text-xs" style="color: ${categoria.cor};">${categoria.emoji} ${categoria.nome}</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+    
+    function showModal(content) {
+      const overlay = document.getElementById('modal-overlay');
+      const modalContent = document.getElementById('modal-content');
+      modalContent.innerHTML = content;
+      overlay.classList.remove('hidden');
+    }
+    
+    function hideModal() {
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.add('hidden');
+    }
+    
+    async function handleAddGasto() {
+      if (currentRecordCount >= 999) {
+        showToast('Limite de 999 registros atingido. Delete alguns gastos primeiro.', 'error');
+        return;
+      }
+      
+      showModal(`
+        <div class="p-6">
+          <div class="text-center mb-6">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-purple-600 to-indigo-700 rounded-full mb-3 shadow-lg shadow-purple-500/30">
+              <span class="text-3xl">➕</span>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-100">Adicionar Gasto</h2>
+            <p class="text-sm text-gray-400 mt-1">Preencha os dados do seu gasto</p>
+          </div>
+          
+          <form id="form-gasto">
+            <div class="mb-5">
+              <label class="block text-sm font-bold text-gray-300 mb-2 flex items-center gap-2" for="descricao">
+                <span>📝</span>
+                <span>Descrição</span>
+              </label>
+              <input type="text" id="descricao" required placeholder="Ex: Almoço no restaurante"
+                     class="w-full px-4 py-3 bg-gray-800 border-2 border-gray-700 text-gray-100 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 focus:bg-gray-750 transition-all placeholder-gray-500">
+            </div>
+            
+            <div class="mb-5">
+              <label class="block text-sm font-bold text-gray-300 mb-2 flex items-center gap-2" for="valor">
+                <span>💵</span>
+                <span>Valor</span>
+              </label>
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 font-semibold">R$</span>
+                <input type="number" id="valor" step="0.01" required placeholder="0,00"
+                       class="w-full pl-12 pr-4 py-3 bg-gray-800 border-2 border-gray-700 text-gray-100 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 focus:bg-gray-750 transition-all text-lg font-semibold placeholder-gray-500">
+              </div>
+            </div>
+            
+            <div class="mb-5">
+              <label class="block text-sm font-bold text-gray-300 mb-2 flex items-center gap-2" for="categoria">
+                <span>🏷️</span>
+                <span>Categoria</span>
+              </label>
+              <select id="categoria" required 
+                      class="w-full px-4 py-3 bg-gray-800 border-2 border-gray-700 text-gray-100 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 focus:bg-gray-750 transition-all appearance-none cursor-pointer font-semibold"
+                      style="background-image: url('data:image/svg+xml;charset=UTF-8,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23a78bfa%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3e%3cpolyline points=%276 9 12 15 18 9%27%3e%3c/polyline%3e%3c/svg%3e'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.5em;">
+                ${categorias.map(c => `<option value="${c.nome}">${c.emoji} ${c.nome}</option>`).join('')}
+              </select>
+            </div>
+            
+            <div class="mb-5">
+              <label class="block text-sm font-bold text-gray-300 mb-2 flex items-center gap-2" for="data">
+                <span>📅</span>
+                <span>Data</span>
+              </label>
+              <input type="date" id="data" required value="${new Date().toISOString().split('T')[0]}"
+                     class="w-full px-4 py-3 bg-gray-800 border-2 border-gray-700 text-gray-100 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 focus:bg-gray-750 transition-all">
+            </div>
+            
+            <div class="mb-6">
+              <label class="block text-sm font-bold text-gray-300 mb-2 flex items-center gap-2" for="observacoes">
+                <span>💬</span>
+                <span>Observações</span>
+                <span class="text-xs font-normal text-gray-500">(opcional)</span>
+              </label>
+              <textarea id="observacoes" rows="3" placeholder="Adicione detalhes extras..."
+                        class="w-full px-4 py-3 bg-gray-800 border-2 border-gray-700 text-gray-100 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 focus:bg-gray-750 transition-all resize-none placeholder-gray-500"></textarea>
+            </div>
+            
+            <div class="flex gap-3">
+              <button type="submit" class="flex-1 bg-gradient-to-r from-purple-600 to-indigo-700 text-white rounded-xl py-4 font-bold text-lg shadow-lg shadow-purple-500/30 hover:shadow-xl hover:shadow-purple-500/50 hover:scale-105 transform transition-all duration-300 flex items-center justify-center gap-2">
+                <span class="text-xl">💾</span>
+                <span>Salvar</span>
+              </button>
+              <button type="button" class="flex-1 bg-gray-800 text-gray-300 border border-gray-700 rounded-xl py-4 font-bold hover:bg-gray-700 hover:scale-105 transform transition-all duration-300" onclick="hideModal()">
+                Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+      `);
+    }
+    
+    async function handleAddMeta() {
+      if (currentRecordCount >= 999) {
+        showToast('Limite de 999 registros atingido. Delete alguns itens primeiro.', 'error');
+        return;
+      }
+      
+      showModal(`
+        <div class="p-6">
+          <div class="text-center mb-6">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-purple-600 to-indigo-700 rounded-full mb-3 shadow-lg shadow-purple-500/30">
+              <span class="text-3xl">🎯</span>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-100">Criar Meta</h2>
+            <p class="text-sm text-gray-400 mt-1">Defina um limite de gastos</p>
+          </div>
+          
+          <form id="form-meta">
+            <div class="mb-5">
+              <label class="block text-sm font-bold text-gray-300 mb-2 flex items-center gap-2" for="tipo-meta">
+                <span>🎯</span>
+                <span>Tipo de Meta</span>
+              </label>
+              <select id="tipo-meta" required 
+                      class="w-full px-4 py-3 bg-gray-800 border-2 border-gray-700 text-gray-100 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all appearance-none cursor-pointer font-semibold"
+                      style="background-image: url('data:image/svg+xml;charset=UTF-8,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23a78bfa%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3e%3cpolyline points=%276 9 12 15 18 9%27%3e%3c/polyline%3e%3c/svg%3e'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.5em;">
+                <option value="geral">🌍 Meta Geral (todos os gastos)</option>
+                <option value="categoria">📂 Meta por Categoria</option>
+              </select>
+            </div>
+            
+            <div class="mb-5" id="categoria-container" style="display: none;">
+              <label class="block text-sm font-bold text-gray-300 mb-2 flex items-center gap-2" for="categoria-meta">
+                <span>🏷️</span>
+                <span>Categoria</span>
+              </label>
+              <select id="categoria-meta"
+                      class="w-full px-4 py-3 bg-gray-800 border-2 border-gray-700 text-gray-100 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all appearance-none cursor-pointer font-semibold"
+                      style="background-image: url('data:image/svg+xml;charset=UTF-8,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23a78bfa%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3e%3cpolyline points=%276 9 12 15 18 9%27%3e%3c/polyline%3e%3c/svg%3e'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.5em;">
+                ${categorias.map(c => `<option value="${c.nome}">${c.emoji} ${c.nome}</option>`).join('')}
+              </select>
+            </div>
+            
+            <div class="mb-6">
+              <label class="block text-sm font-bold text-gray-300 mb-2 flex items-center gap-2" for="valor-meta">
+                <span>💵</span>
+                <span>Limite (R$)</span>
+              </label>
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 font-semibold">R$</span>
+                <input type="number" id="valor-meta" step="0.01" required placeholder="0,00"
+                       class="w-full pl-12 pr-4 py-3 bg-gray-800 border-2 border-gray-700 text-gray-100 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-lg font-semibold placeholder-gray-500">
+              </div>
+            </div>
+            
+            <div class="flex gap-3">
+              <button type="submit" class="flex-1 bg-gradient-to-r from-purple-600 to-indigo-700 text-white rounded-xl py-4 font-bold text-lg shadow-lg shadow-purple-500/30 hover:shadow-xl hover:shadow-purple-500/50 hover:scale-105 transform transition-all duration-300 flex items-center justify-center gap-2">
+                <span class="text-xl">💾</span>
+                <span>Salvar Meta</span>
+              </button>
+              <button type="button" class="flex-1 bg-gray-800 text-gray-300 border border-gray-700 rounded-xl py-4 font-bold hover:bg-gray-700 hover:scale-105 transform transition-all duration-300" onclick="hideModal()">
+                Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+      `);
+      
+      // Adiciona listener para o select de tipo de meta
+      const tipoMetaSelect = document.getElementById('tipo-meta');
+      const categoriaContainer = document.getElementById('categoria-container');
+      const categoriaMetaSelect = document.getElementById('categoria-meta');
+      
+      tipoMetaSelect.addEventListener('change', (e) => {
+        if (e.target.value === 'categoria') {
+          categoriaContainer.style.display = 'block';
+          categoriaMetaSelect.required = true;
+        } else {
+          categoriaContainer.style.display = 'none';
+          categoriaMetaSelect.required = false;
+        }
+      });
+    }
+    
+    function showToast(message, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = `fixed top-20 left-1/2 transform -translate-x-1/2 px-6 py-3 rounded-xl shadow-lg text-white font-semibold z-50 fade-in ${type === 'error' ? 'bg-red-500' : 'bg-green-500'}`;
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.remove();
+      }, 3000);
+    }
+    
+    async function handleExport() {
+      const gastos = allRecords.filter(r => r.tipo === 'gasto').sort((a, b) => new Date(b.data) - new Date(a.data));
+      
+      if (gastos.length === 0) {
+        showToast('Nenhum gasto para exportar', 'error');
+        return;
+      }
+      
+      let relatorio = '📊 RELATÓRIO DE GASTOS\n\n';
+      
+      const total = gastos.reduce((sum, g) => sum + g.valor, 0);
+      relatorio += `💰 TOTAL GASTO: R$ ${total.toFixed(2).replace('.', ',')}\n\n`;
+      
+      relatorio += '📜 HISTÓRICO COMPLETO:\n';
+      relatorio += '═'.repeat(50) + '\n\n';
+      
+      gastos.forEach(gasto => {
+        const categoria = categorias.find(c => c.nome === gasto.categoria) || categorias[7];
+        relatorio += `${categoria.emoji} ${gasto.descricao}\n`;
+        relatorio += `   Data: ${new Date(gasto.data).toLocaleDateString('pt-BR')}\n`;
+        relatorio += `   Categoria: ${gasto.categoria}\n`;
+        relatorio += `   Valor: R$ ${gasto.valor.toFixed(2).replace('.', ',')}\n`;
+        if (gasto.observacoes) {
+          relatorio += `   Obs: ${gasto.observacoes}\n`;
+        }
+        relatorio += '\n';
+      });
+      
+      const gastosPorCategoria = {};
+      gastos.forEach(g => {
+        gastosPorCategoria[g.categoria] = (gastosPorCategoria[g.categoria] || 0) + g.valor;
+      });
+      
+      relatorio += '\n📈 GASTOS POR CATEGORIA:\n';
+      relatorio += '═'.repeat(50) + '\n\n';
+      
+      Object.entries(gastosPorCategoria)
+        .sort(([, a], [, b]) => b - a)
+        .forEach(([cat, valor]) => {
+          const categoria = categorias.find(c => c.nome === cat) || categorias[7];
+          const percentual = (valor / total * 100).toFixed(1);
+          relatorio += `${categoria.emoji} ${cat}: R$ ${valor.toFixed(2).replace('.', ',')} (${percentual}%)\n`;
+        });
+      
+      const blob = new Blob([relatorio], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `relatorio-gastos-${new Date().toISOString().split('T')[0]}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      
+      showToast('Relatório exportado com sucesso! 📄');
+    }
+    
+    async function handleClearAll() {
+      showModal(`
+        <div class="p-6">
+          <h2 class="text-2xl font-bold mb-4 text-red-400">⚠️ Confirmar Limpeza</h2>
+          <p class="mb-6 text-gray-300">Tem certeza que deseja deletar TODOS os gastos e metas? Esta ação não pode ser desfeita.</p>
+          <div class="flex gap-3">
+            <button class="flex-1 bg-red-500 text-white rounded-xl py-3 font-semibold" id="confirm-clear-all">
+              🧹 Sim, Limpar Tudo
+            </button>
+            <button class="flex-1 bg-gray-700 text-gray-300 rounded-xl py-3 font-semibold" onclick="hideModal()">
+              Cancelar
+            </button>
+          </div>
+        </div>
+      `);
+    }
+    
+    document.addEventListener('click', async (e) => {
+      if (e.target.id === 'btn-add-gasto') {
+        handleAddGasto();
+      }
+      
+      if (e.target.id === 'btn-voice') {
+        if (isRecording) {
+          recognition.stop();
+        } else {
+          if (recognition) {
+            recognition.start();
+          } else {
+            showToast('Reconhecimento de voz não disponível', 'error');
+          }
+        }
+      }
+      
+      if (e.target.id === 'confirm-voice-gasto') {
+        saveVoiceGasto();
+      }
+      
+      if (e.target.id === 'btn-add-meta') {
+        handleAddMeta();
+      }
+      
+      if (e.target.id === 'btn-export') {
+        handleExport();
+      }
+      
+      if (e.target.id === 'btn-clear') {
+        handleClearAll();
+      }
+      
+      if (e.target.dataset.tab) {
+        const tab = e.target.dataset.tab;
+        
+        document.querySelectorAll('[data-tab]').forEach(btn => {
+          btn.classList.remove('tab-active');
+          btn.classList.add('text-gray-500');
+        });
+        
+        e.target.classList.add('tab-active');
+        e.target.classList.remove('text-gray-500');
+        
+        ['gastos', 'metas', 'relatorio'].forEach(section => {
+          const el = document.getElementById(`section-${section}`);
+          if (el) {
+            el.classList.toggle('hidden', section !== tab);
+          }
+        });
+        
+        if (tab === 'relatorio') {
+          renderRelatorio();
+        }
+      }
+      
+      if (e.target.dataset.deleteGasto) {
+        deleteConfirmId = e.target.dataset.deleteGasto;
+        renderGastosList();
+      }
+      
+      if (e.target.dataset.confirmDelete) {
+        const id = e.target.dataset.confirmDelete;
+        const record = allRecords.find(r => r.id === id);
+        
+        if (record && window.dataSdk) {
+          e.target.disabled = true;
+          e.target.textContent = 'Deletando...';
+          
+          const result = await window.dataSdk.delete(record);
+          if (result.isOk) {
+            showToast('Gasto deletado com sucesso! 🗑️');
+          } else {
+            showToast('Erro ao deletar gasto', 'error');
+          }
+        }
+        
+        deleteConfirmId = null;
+      }
+      
+      if (e.target.dataset.cancelDelete !== undefined) {
+        deleteConfirmId = null;
+        renderGastosList();
+      }
+      
+      if (e.target.id === 'modal-overlay') {
+        hideModal();
+      }
+      
+      if (e.target.id === 'confirm-clear-all') {
+        e.target.disabled = true;
+        e.target.textContent = 'Limpando...';
+        
+        if (window.dataSdk) {
+          for (const record of allRecords) {
+            await window.dataSdk.delete(record);
+          }
+          showToast('Todos os dados foram deletados! 🧹');
+          hideModal();
+        }
+      }
+    });
+    
+    document.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      if (e.target.id === 'form-gasto') {
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Salvando...';
+        
+        const gasto = {
+          id: Date.now().toString(),
+          descricao: document.getElementById('descricao').value,
+          valor: parseFloat(document.getElementById('valor').value),
+          categoria: document.getElementById('categoria').value,
+          data: document.getElementById('data').value,
+          observacoes: document.getElementById('observacoes').value,
+          tipo: 'gasto'
+        };
+        
+        if (window.dataSdk) {
+          const result = await window.dataSdk.create(gasto);
+          if (result.isOk) {
+            showToast('Gasto adicionado com sucesso! 💾');
+            hideModal();
+          } else {
+            showToast('Erro ao salvar gasto', 'error');
+            submitBtn.disabled = false;
+            submitBtn.textContent = '💾 Salvar';
+          }
+        }
+      }
+      
+      if (e.target.id === 'form-meta') {
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Salvando...';
+        
+        const tipoMeta = document.getElementById('tipo-meta').value;
+        let categoriaSelecionada;
+        
+        if (tipoMeta === 'geral') {
+          categoriaSelecionada = 'Geral';
+          
+          // Verifica se já existe meta geral
+          const metaGeralExistente = allRecords.find(r => r.tipo === 'meta' && r.categoria === 'Geral');
+          if (metaGeralExistente) {
+            showToast('Já existe uma meta geral. Delete-a primeiro para criar uma nova.', 'error');
+            submitBtn.disabled = false;
+            submitBtn.textContent = '💾 Salvar Meta';
+            return;
+          }
+        } else {
+          categoriaSelecionada = document.getElementById('categoria-meta').value;
+          
+          // Verifica se já existe meta para esta categoria
+          const metaExistente = allRecords.find(r => r.tipo === 'meta' && r.categoria === categoriaSelecionada);
+          if (metaExistente) {
+            showToast('Já existe uma meta para esta categoria', 'error');
+            submitBtn.disabled = false;
+            submitBtn.textContent = '💾 Salvar Meta';
+            return;
+          }
+        }
+        
+        const meta = {
+          id: Date.now().toString(),
+          categoria: categoriaSelecionada,
+          valor: parseFloat(document.getElementById('valor-meta').value),
+          tipo: 'meta',
+          descricao: `Meta ${categoriaSelecionada}`,
+          data: new Date().toISOString().split('T')[0],
+          observacoes: ''
+        };
+        
+        if (window.dataSdk) {
+          const result = await window.dataSdk.create(meta);
+          if (result.isOk) {
+            showToast('Meta criada com sucesso! 🎯');
+            hideModal();
+          } else {
+            showToast('Erro ao criar meta', 'error');
+            submitBtn.disabled = false;
+            submitBtn.textContent = '💾 Salvar Meta';
+          }
+        }
+      }
+    });
+    
+    function updateTime() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const timeEl = document.getElementById('current-time');
+      if (timeEl) {
+        timeEl.textContent = `${hours}:${minutes}`;
+      }
+    }
+    
+    updateTime();
+    setInterval(updateTime, 1000);
+    
+    initApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b94bfa1d42af623',t:'MTc2NzYzNDY5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
